@@ -1,0 +1,50 @@
+@use '../shared/styles' as *;
+
+.page {
+  @include container;
+  min-height: calc(100vh - #{$header-height} - 80px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: $space-4;
+  padding-block: $space-16;
+}
+
+.code {
+  @include mono-chip;
+  color: $color-danger;
+  background-color: $color-danger-soft;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+.title {
+  font-size: clamp($text-xl, 3vw, $text-3xl);
+  color: $color-text-primary;
+}
+
+.text {
+  max-width: 440px;
+  font-size: $text-sm;
+  line-height: $leading-relaxed;
+  color: $color-text-secondary;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-4;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-inverse;
+  background-color: $color-accent-primary;
+  border-radius: $radius-md;
+  transition: background-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background-color: #7dd3fc;
+  }
+}

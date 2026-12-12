@@ -1,0 +1,47 @@
+@use '../../styles' as *;
+
+.card {
+  @include card-surface;
+  position: relative;
+}
+
+.elevated {
+  background-color: $color-bg-elevated;
+  border-color: $color-border-default;
+  box-shadow: $shadow-sm;
+}
+
+.interactive {
+  @include card-interactive;
+  cursor: pointer;
+}
+
+.code {
+  background-color: $color-bg-code;
+  border-color: $color-border-subtle;
+}
+
+// --- Padding ---
+.padNone {
+  padding: 0;
+}
+
+.padSm {
+  padding: $space-4;
+}
+
+.padMd {
+  padding: $space-5;
+
+  @include max-sm {
+    padding: $space-4;
+  }
+}
+
+.padLg {
+  padding: $space-6;
+
+  @include max-sm {
+    padding: $space-4;
+  }
+}

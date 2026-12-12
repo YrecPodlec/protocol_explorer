@@ -1,0 +1,110 @@
+@use '../../../shared/styles' as *;
+
+.term {
+  cursor: help;
+  text-decoration-line: underline;
+  text-decoration-style: dashed;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(56, 189, 248, 0.55);
+  text-underline-offset: 4px;
+  border-radius: $radius-xs;
+  transition:
+    color $transition-fast,
+    text-decoration-color $transition-fast,
+    background-color $transition-fast;
+  @include focus-ring;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    color: $color-accent-primary;
+    text-decoration-color: $color-accent-primary;
+    background-color: rgba(56, 189, 248, 0.08);
+  }
+}
+
+.popover {
+  position: fixed;
+  z-index: $z-tooltip;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-4;
+  background-color: $color-bg-elevated;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-md;
+  box-shadow: $shadow-lg;
+  // Текст внутри не должен наследовать оформление окружающего абзаца.
+  font-size: $text-sm;
+  font-weight: 400;
+  line-height: $leading-normal;
+  text-align: left;
+  letter-spacing: normal;
+  color: $color-text-primary;
+}
+
+.arrow {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background-color: $color-bg-elevated;
+  border: 1px solid $color-border-default;
+  transform: translateX(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+.arrowTop {
+  bottom: -6px;
+  border-top: none;
+  border-left: none;
+}
+
+.arrowBottom {
+  top: -6px;
+  border-bottom: none;
+  border-right: none;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.english {
+  @include mono-text;
+  font-size: $text-xs;
+  color: $color-accent-primary;
+}
+
+.definition {
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: $color-text-secondary;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: $space-2;
+  margin-top: $space-1;
+  padding: 4px 0;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-accent-primary;
+  border-radius: $radius-xs;
+  transition: color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: #7dd3fc;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}

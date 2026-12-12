@@ -1,0 +1,99 @@
+@use '../../styles' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-1;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  border-radius: $radius-full;
+  border: 1px solid $color-border-subtle;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: $color-text-secondary;
+}
+
+.sm {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+
+.md {
+  padding: 4px 10px;
+  font-size: $text-xs;
+}
+
+.mono {
+  @include mono-text;
+  border-radius: $radius-sm;
+  background-color: $color-bg-code;
+  color: $color-text-primary;
+}
+
+// --- Semantic variants ---
+.default {
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-color: $color-border-subtle;
+}
+
+.accent {
+  color: $color-accent-primary;
+  background-color: $color-accent-primary-soft;
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.secondary {
+  color: $color-accent-secondary;
+  background-color: $color-accent-secondary-soft;
+  border-color: rgba(129, 140, 248, 0.3);
+}
+
+.success {
+  color: $color-success;
+  background-color: $color-success-soft;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.warning {
+  color: $color-warning;
+  background-color: $color-warning-soft;
+  border-color: rgba(251, 191, 36, 0.3);
+}
+
+.danger {
+  color: $color-danger;
+  background-color: $color-danger-soft;
+  border-color: rgba(248, 113, 113, 0.3);
+}
+
+// --- OSI Layer accents ---
+@each $layer, $color in $osi-colors {
+  .osi#{$layer} {
+    @include mono-text;
+    font-weight: 600;
+    border-radius: $radius-sm;
+    color: $color;
+    background-color: rgba($color, 0.13);
+    border-color: rgba($color, 0.35);
+  }
+}
+
+// --- Protocol categories ---
+.catCore {
+  color: $color-cat-core;
+  background-color: rgba($color-cat-core, 0.12);
+  border-color: rgba($color-cat-core, 0.3);
+}
+
+.catApplication {
+  color: $color-cat-application;
+  background-color: rgba($color-cat-application, 0.12);
+  border-color: rgba($color-cat-application, 0.3);
+}
+
+.catSecurity {
+  color: $color-cat-security;
+  background-color: rgba($color-cat-security, 0.12);
+  border-color: rgba($color-cat-security, 0.3);
+}

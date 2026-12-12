@@ -1,0 +1,59 @@
+@use '../../../shared/styles' as *;
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: 6px 12px;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-primary;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    transform $transition-fast,
+    color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background-color: $color-bg-card-hover;
+    border-color: rgba(56, 189, 248, 0.45);
+    transform: translateY(-1px);
+  }
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: $radius-full;
+  flex-shrink: 0;
+
+  @each $layer, $color in $osi-colors {
+    &[data-layer='#{$layer}'] {
+      background-color: $color;
+      box-shadow: 0 0 8px rgba($color, 0.55);
+    }
+  }
+}
+
+.name {
+  white-space: nowrap;
+}
+
+.layer {
+  @include mono-text;
+  font-size: 0.7rem;
+  color: $color-text-muted;
+}
+
+.arrow {
+  color: $color-text-muted;
+  transition: color $transition-fast;
+
+  .chip:hover & {
+    color: $color-accent-primary;
+  }
+}

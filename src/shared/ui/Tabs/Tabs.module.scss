@@ -1,0 +1,88 @@
+@use '../../styles' as *;
+
+.tablist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $space-1;
+  max-width: 100%;
+}
+
+.pillList {
+  padding: $space-1;
+  background-color: $color-bg-secondary;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+}
+
+.underlineList {
+  gap: $space-2;
+  border-bottom: 1px solid $color-border-subtle;
+  width: 100%;
+}
+
+.tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-secondary;
+  border-radius: $radius-sm;
+  transition: color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.tabActive {
+  color: $color-text-primary;
+}
+
+.pillIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: $color-bg-elevated;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-sm;
+  box-shadow: $shadow-sm;
+}
+
+.underlineIndicator {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: $color-accent-primary;
+  border-radius: $radius-full;
+}
+
+.label {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.count {
+  @include mono-text;
+  position: relative;
+  z-index: 1;
+  padding: 1px 6px;
+  font-size: 0.7rem;
+  color: $color-text-muted;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-radius: $radius-full;
+
+  .tabActive & {
+    color: $color-accent-primary;
+    background-color: $color-accent-primary-soft;
+  }
+}

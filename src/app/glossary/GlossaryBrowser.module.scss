@@ -1,0 +1,292 @@
+@use '../../shared/styles' as *;
+
+.page {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  padding-block: $space-8 $space-16;
+
+  @include max-md {
+    padding-block: $space-6 $space-12;
+  }
+}
+
+// --- Search & Category Controls ---
+.controls {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-5;
+
+  @include max-sm {
+    padding: $space-4;
+  }
+}
+
+.searchRow {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 240px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: $space-3;
+  color: $color-text-muted;
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  height: 42px;
+  padding: 0 $space-10 0 38px;
+  font-size: $text-sm;
+  color: $color-text-primary;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-md;
+  transition:
+    border-color $transition-fast,
+    box-shadow $transition-fast;
+
+  &::placeholder {
+    color: $color-text-muted;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+  }
+}
+
+.clearBtn {
+  @include flex-center;
+  position: absolute;
+  right: $space-2;
+  width: 28px;
+  height: 28px;
+  color: $color-text-muted;
+  border-radius: $radius-sm;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: rgba(255, 255, 255, 0.08);
+  }
+}
+
+.pillGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+    border-color: $color-border-strong;
+  }
+}
+
+.pillActive {
+  color: $color-text-primary;
+  border-color: transparent;
+}
+
+.pillIndicator {
+  position: absolute;
+  inset: -1px;
+  z-index: 0;
+  border-radius: $radius-md;
+  background-color: $color-accent-primary-soft;
+  border: 1px solid rgba(56, 189, 248, 0.45);
+}
+
+.pillLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.pillCount {
+  @include mono-text;
+  position: relative;
+  z-index: 1;
+  padding: 0 5px;
+  font-size: 0.68rem;
+  color: $color-text-muted;
+  background-color: rgba(255, 255, 255, 0.06);
+  border-radius: $radius-full;
+
+  .pillActive & {
+    color: $color-accent-primary;
+    background-color: rgba(56, 189, 248, 0.16);
+  }
+}
+
+.statusBar {
+  @include flex-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.statusText {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+
+  strong {
+    @include mono-text;
+    color: $color-text-primary;
+  }
+}
+
+// --- Quick Index Bar ---
+.quickIndex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.indexLink {
+  @include mono-text;
+  padding: 3px 9px;
+  font-size: 0.72rem;
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-sm;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-accent-primary;
+    border-color: rgba(56, 189, 248, 0.4);
+    background-color: $color-accent-primary-soft;
+  }
+}
+
+.indexLinkActive {
+  color: $color-accent-primary;
+  border-color: rgba(56, 189, 248, 0.5);
+  background-color: $color-accent-primary-soft;
+}
+
+// --- Category Sections & Grid ---
+.sections {
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+}
+
+.categorySection {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.categoryHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-4;
+  padding-bottom: $space-3;
+  border-bottom: 1px solid $color-border-subtle;
+
+  @include max-sm {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $space-2;
+  }
+}
+
+.categoryTitle {
+  font-size: $text-xl;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.categoryDesc {
+  margin-top: 3px;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+}
+
+.categoryCount {
+  @include mono-chip;
+  flex-shrink: 0;
+  color: $color-text-secondary;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include max-md {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- Empty State ---
+.empty {
+  @include card-surface;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-3;
+  padding: $space-12 $space-6;
+}
+
+.emptyIcon {
+  color: $color-text-muted;
+}
+
+.emptyTitle {
+  font-size: $text-lg;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.emptyText {
+  max-width: 420px;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+}

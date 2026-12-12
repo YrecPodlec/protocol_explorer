@@ -1,0 +1,497 @@
+@use '../../../shared/styles' as *;
+
+.page {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-6;
+  padding-block: $space-8 $space-16;
+
+  @include max-md {
+    padding-block: $space-6 $space-12;
+  }
+}
+
+// --- Legend & Mode Controls ---
+.controls {
+  @include card-surface;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-4;
+  padding: $space-4 $space-5;
+  flex-wrap: wrap;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-xs;
+  color: $color-text-secondary;
+}
+
+.legendSwatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+.swatchSelected {
+  background-color: rgba(56, 189, 248, 0.28);
+  border-color: $color-accent-primary;
+  box-shadow: 0 0 8px rgba(56, 189, 248, 0.55);
+}
+
+.swatchDepends {
+  background-color: rgba(251, 191, 36, 0.22);
+  border-color: $color-warning;
+}
+
+.swatchUsedBy {
+  background-color: rgba(52, 211, 153, 0.22);
+  border-color: $color-success;
+}
+
+.modeGroup {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.modeToggle {
+  display: inline-flex;
+  padding: 3px;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+}
+
+.modeBtn {
+  position: relative;
+  padding: 5px 11px;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-text-secondary;
+  border-radius: $radius-sm;
+  transition: color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.modeBtnActive {
+  color: $color-text-primary;
+}
+
+.modeIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: $color-bg-elevated;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-sm;
+}
+
+.modeLabel {
+  position: relative;
+  z-index: 1;
+}
+
+// --- Main Workspace (Matrix + Inspector) ---
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 0.85fr);
+  gap: $space-5;
+  align-items: start;
+
+  @include max-lg {
+    grid-template-columns: 1fr;
+  }
+}
+
+// --- OSI Stack Matrix ---
+.matrix {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+}
+
+.layerRow {
+  --layer-color: #{$color-accent-primary};
+  @include card-surface;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  overflow: hidden;
+  transition: border-color $transition-fast;
+
+  @each $layer, $color in $osi-colors {
+    &[data-layer='#{$layer}'] {
+      --layer-color: #{$color};
+    }
+  }
+
+  @include max-md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.layerRowActive {
+  border-color: color-mix(in srgb, var(--layer-color) 42%, transparent);
+}
+
+.layerHeader {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: $space-4;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--layer-color) 14%, #{$color-bg-secondary}),
+    $color-bg-secondary
+  );
+  border-right: 1px solid $color-border-subtle;
+  border-left: 3px solid var(--layer-color);
+
+  @include max-md {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    border-right: none;
+    border-bottom: 1px solid $color-border-subtle;
+    padding: $space-3 $space-4;
+  }
+}
+
+.layerTop {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+.layerId {
+  @include mono-text;
+  font-size: $text-base;
+  font-weight: 700;
+  color: var(--layer-color);
+}
+
+.layerPdu {
+  @include mono-text;
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  color: $color-text-muted;
+  background-color: rgba(0, 0, 0, 0.25);
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-xs;
+}
+
+.layerName {
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.layerEn {
+  @include mono-text;
+  font-size: 0.7rem;
+  color: $color-text-muted;
+
+  @include max-md {
+    display: none;
+  }
+}
+
+.nodesArea {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  gap: $space-2;
+  padding: $space-4;
+}
+
+.node {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 12px;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-primary;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  transition:
+    opacity $transition-fast,
+    transform $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast,
+    box-shadow $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    border-color: color-mix(in srgb, var(--layer-color) 65%, transparent);
+    background-color: $color-bg-card-hover;
+    transform: translateY(-1px);
+  }
+}
+
+.nodeSelected {
+  color: #ffffff;
+  background-color: color-mix(in srgb, var(--layer-color) 24%, #{$color-bg-card});
+  border-color: var(--layer-color);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--layer-color) 50%, transparent),
+    0 0 20px color-mix(in srgb, var(--layer-color) 28%, transparent);
+  transform: translateY(-1px);
+}
+
+.nodeDepends {
+  color: #fef3c7;
+  background-color: rgba(251, 191, 36, 0.14);
+  border-color: rgba(251, 191, 36, 0.58);
+  box-shadow: 0 0 14px rgba(251, 191, 36, 0.16);
+}
+
+.nodeUsedBy {
+  color: #d1fae5;
+  background-color: rgba(52, 211, 153, 0.14);
+  border-color: rgba(52, 211, 153, 0.58);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.16);
+}
+
+.nodeBoth {
+  color: #e0f2fe;
+  background: linear-gradient(
+    135deg,
+    rgba(251, 191, 36, 0.16),
+    rgba(52, 211, 153, 0.16)
+  );
+  border-color: rgba(56, 189, 248, 0.65);
+}
+
+.nodeDimmed {
+  opacity: 0.26;
+}
+
+.nodePin {
+  color: var(--layer-color);
+  flex-shrink: 0;
+}
+
+.nodeBadge {
+  display: inline-flex;
+  color: inherit;
+  opacity: 0.85;
+}
+
+// --- Sticky Inspector Sidebar ---
+.inspector {
+  @include card-surface;
+  position: sticky;
+  top: calc(#{$sticky-top-offset} + #{$space-5});
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  padding: $space-5;
+
+  @include max-lg {
+    position: static;
+  }
+}
+
+.inspectorEmpty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: $space-3;
+  padding: $space-6 $space-3;
+}
+
+.inspectorEmptyIcon {
+  @include flex-center;
+  width: 48px;
+  height: 48px;
+  color: $color-accent-primary;
+  background-color: $color-accent-primary-soft;
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  border-radius: $radius-lg;
+}
+
+.inspectorEmptyTitle {
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.inspectorEmptyText {
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: $color-text-secondary;
+}
+
+.quickPicks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $space-2;
+  margin-top: $space-2;
+}
+
+.quickPickBtn {
+  @include mono-chip;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: $color-accent-primary;
+    border-color: rgba(56, 189, 248, 0.45);
+    background-color: $color-accent-primary-soft;
+  }
+}
+
+.inspectorContent {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inspectorHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.inspectorBadges {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.inspectorTitle {
+  font-size: $text-xl;
+  font-weight: 700;
+  color: $color-text-primary;
+}
+
+.inspectorFullName {
+  @include mono-text;
+  font-size: $text-xs;
+  color: $color-accent-primary;
+}
+
+.inspectorDesc {
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: $color-text-secondary;
+}
+
+.inspectorMeta {
+  @include mono-text;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: $space-3;
+  font-size: $text-xs;
+  color: $color-text-secondary;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+
+  strong {
+    color: $color-text-primary;
+  }
+}
+
+.relSection {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.relTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.relTitleDepends {
+  color: $color-warning;
+}
+
+.relTitleUsedBy {
+  color: $color-success;
+}
+
+.relList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.relChipBtn {
+  @include mono-chip;
+  transition:
+    border-color $transition-fast,
+    background-color $transition-fast,
+    color $transition-fast;
+
+  &:hover {
+    color: $color-accent-primary;
+    border-color: rgba(56, 189, 248, 0.45);
+    background-color: $color-accent-primary-soft;
+  }
+}
+
+.relEmpty {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.openLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  width: 100%;
+  height: 40px;
+  margin-top: $space-1;
+  font-size: $text-sm;
+  font-weight: 600;
+  color: $color-text-inverse;
+  background-color: $color-accent-primary;
+  border-radius: $radius-md;
+  transition:
+    background-color $transition-fast,
+    box-shadow $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background-color: #7dd3fc;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.3);
+  }
+}

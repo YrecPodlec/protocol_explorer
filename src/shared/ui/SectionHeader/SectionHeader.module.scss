@@ -1,0 +1,60 @@
+@use '../../styles' as *;
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: $space-4;
+  margin-bottom: $space-6;
+
+  @include max-md {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.content {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  max-width: 760px;
+}
+
+.eyebrow {
+  @include mono-text;
+  font-size: $text-xs;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: $color-accent-primary;
+}
+
+.title {
+  color: $color-text-primary;
+}
+
+.h1 {
+  font-size: clamp($text-2xl, 3.2vw, $text-4xl);
+}
+
+.h2 {
+  font-size: clamp($text-xl, 2.4vw, $text-2xl);
+}
+
+.h3 {
+  font-size: $text-lg;
+}
+
+.description {
+  font-size: $text-base;
+  line-height: $leading-normal;
+  color: $color-text-secondary;
+
+  @include max-sm {
+    font-size: $text-sm;
+  }
+}
+
+.action {
+  flex-shrink: 0;
+}

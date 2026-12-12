@@ -1,0 +1,147 @@
+@use '../../../shared/styles' as *;
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  scroll-margin-top: calc(#{$sticky-top-offset} + #{$space-6});
+  transition:
+    border-color $transition-base,
+    box-shadow $transition-base;
+
+  &:target {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), $shadow-md;
+  }
+}
+
+.highlighted {
+  border-color: rgba(56, 189, 248, 0.55);
+  box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), $shadow-md;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.titleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+}
+
+.title {
+  font-size: $text-lg;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.english {
+  @include mono-text;
+  font-size: $text-xs;
+  color: $color-accent-primary;
+}
+
+.shortDef {
+  font-size: $text-sm;
+  font-weight: 500;
+  line-height: $leading-snug;
+  color: $color-text-primary;
+}
+
+.explanation {
+  font-size: $text-sm;
+  line-height: $leading-relaxed;
+  color: $color-text-secondary;
+}
+
+.example {
+  @include mono-text;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding: $space-3 $space-4;
+  font-size: $text-xs;
+  line-height: 1.55;
+  color: $color-text-primary;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  overflow-x: auto;
+
+  code {
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+  }
+}
+
+.exampleLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-text-muted;
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding-top: $space-3;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.relationRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.relationLabel {
+  font-size: $text-xs;
+  color: $color-text-muted;
+  margin-right: $space-1;
+}
+
+.termChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  font-size: $text-xs;
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-full;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: $color-accent-primary;
+    border-color: rgba(56, 189, 248, 0.35);
+    background-color: $color-accent-primary-soft;
+  }
+}
+
+.protocolChip {
+  @include mono-chip;
+  transition:
+    color $transition-fast,
+    border-color $transition-fast,
+    background-color $transition-fast;
+
+  &:hover {
+    color: $color-accent-primary;
+    border-color: rgba(56, 189, 248, 0.4);
+    background-color: $color-accent-primary-soft;
+  }
+}

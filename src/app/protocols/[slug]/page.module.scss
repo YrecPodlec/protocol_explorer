@@ -1,0 +1,467 @@
+@use '../../../shared/styles' as *;
+
+.page {
+  --layer-accent: #{$color-accent-primary};
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-10;
+  padding-block: $space-8 $space-16;
+
+  @each $layer, $color in $osi-colors {
+    &[data-layer='#{$layer}'] {
+      --layer-accent: #{$color};
+    }
+  }
+
+  @include max-md {
+    gap: $space-8;
+    padding-block: $space-6 $space-12;
+  }
+}
+
+// --- Breadcrumbs ---
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+  flex-wrap: wrap;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-secondary;
+  transition: color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-accent-primary;
+  }
+}
+
+.domainCrumb {
+  @include mono-text;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+// --- Hero Card ---
+.hero {
+  @include card-surface;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  padding: $space-6;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--layer-accent), transparent 80%);
+  }
+
+  @include max-sm {
+    padding: $space-4;
+    gap: $space-4;
+  }
+}
+
+.heroBadges {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  flex-wrap: wrap;
+}
+
+.heroTitleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+}
+
+.title {
+  font-size: clamp($text-2xl, 4vw, $text-4xl);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: $color-text-primary;
+}
+
+.fullName {
+  @include mono-text;
+  font-size: $text-sm;
+  color: var(--layer-accent);
+}
+
+.shortDesc {
+  max-width: 820px;
+  font-size: $text-base;
+  line-height: $leading-relaxed;
+  color: $color-text-secondary;
+}
+
+.specsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: $space-3;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border-subtle;
+
+  @include max-lg {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include max-sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.specItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: $space-3;
+  background-color: $color-bg-code;
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+}
+
+.specLabel {
+  @include mono-text;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-text-muted;
+}
+
+.specValue {
+  @include mono-text;
+  font-size: $text-xs;
+  line-height: 1.45;
+  color: $color-text-primary;
+}
+
+// --- Purpose & Key Facts ---
+.section {
+  display: flex;
+  flex-direction: column;
+}
+
+.purposeCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.purposeText {
+  font-size: $text-base;
+  line-height: $leading-relaxed;
+  color: $color-text-primary;
+
+  @include max-sm {
+    font-size: $text-sm;
+  }
+}
+
+.factsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: $space-3;
+  padding-top: $space-4;
+  border-top: 1px solid $color-border-subtle;
+}
+
+.factItem {
+  display: flex;
+  align-items: flex-start;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  background-color: rgba(255, 255, 255, 0.025);
+  border: 1px solid $color-border-subtle;
+  border-radius: $radius-md;
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: $color-text-secondary;
+}
+
+.factIcon {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--layer-accent);
+}
+
+// --- Relations ---
+.relationsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include max-md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.relationCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+}
+
+.relationHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-2;
+}
+
+.relationTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.relationSub {
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.chipList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-2;
+}
+
+.emptyRelation {
+  font-size: $text-sm;
+  line-height: $leading-normal;
+  color: $color-text-muted;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  font-size: $text-xs;
+  font-weight: 500;
+  color: $color-accent-primary;
+  background-color: $color-accent-primary-soft;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: $radius-md;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    background-color: rgba(56, 189, 248, 0.2);
+    border-color: rgba(56, 189, 248, 0.5);
+  }
+}
+
+// --- Security ---
+.securityCard {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+}
+
+.securitySummary {
+  font-size: $text-base;
+  line-height: $leading-relaxed;
+  color: $color-text-primary;
+}
+
+.securityColumns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+
+  @include max-md {
+    grid-template-columns: 1fr;
+  }
+}
+
+.securityBox {
+  display: flex;
+  flex-direction: column;
+  gap: $space-3;
+  padding: $space-4;
+  border-radius: $radius-md;
+  border: 1px solid $color-border-subtle;
+}
+
+.vulnBox {
+  background-color: rgba(248, 113, 113, 0.06);
+  border-color: rgba(248, 113, 113, 0.22);
+}
+
+.mitigationBox {
+  background-color: rgba(52, 211, 153, 0.06);
+  border-color: rgba(52, 211, 153, 0.22);
+}
+
+.securityBoxTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  font-size: $text-sm;
+  font-weight: 600;
+}
+
+.vulnTitle {
+  color: $color-danger;
+}
+
+.mitigationTitle {
+  color: $color-success;
+}
+
+.securityList {
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+
+  li {
+    position: relative;
+    padding-left: $space-4;
+    font-size: $text-sm;
+    line-height: $leading-normal;
+    color: $color-text-secondary;
+
+    &::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: $color-text-muted;
+    }
+  }
+}
+
+// --- Related Scenarios & Comparisons ---
+.crossGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: $space-3;
+}
+
+.crossCard {
+  @include card-interactive;
+  display: flex;
+  flex-direction: column;
+  gap: $space-2;
+  padding: $space-4;
+  @include focus-ring;
+
+  &:hover {
+    border-color: rgba(56, 189, 248, 0.4);
+  }
+}
+
+.crossKind {
+  @include mono-text;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: $color-accent-primary;
+}
+
+.crossTitle {
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+.crossSub {
+  @include mono-text;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+// --- Prev / Next Footer Navigation ---
+.pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $space-4;
+  padding-top: $space-6;
+  border-top: 1px solid $color-border-subtle;
+
+  @include max-sm {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pagerCard {
+  @include card-interactive;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: $space-4 $space-5;
+  @include focus-ring;
+}
+
+.pagerNext {
+  text-align: right;
+  align-items: flex-end;
+
+  @include max-sm {
+    text-align: left;
+    align-items: flex-start;
+  }
+}
+
+.pagerLabel {
+  @include mono-text;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: $text-xs;
+  color: $color-text-muted;
+}
+
+.pagerTitle {
+  font-size: $text-base;
+  font-weight: 600;
+  color: $color-text-primary;
+}
+
+// --- Not Found ---
+.notFound {
+  @include container;
+  min-height: calc(100vh - #{$header-height});
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: $space-4;
+  padding-block: $space-16;
+}
+
+.notFoundTitle {
+  font-size: $text-2xl;
+  color: $color-text-primary;
+}
+
+.notFoundText {
+  max-width: 440px;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+}

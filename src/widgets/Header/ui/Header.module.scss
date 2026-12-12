@@ -1,0 +1,223 @@
+@use '../../../shared/styles' as *;
+
+.header {
+  @include glass-surface;
+  position: relative;
+  height: $header-height;
+}
+
+.skipLink {
+  position: fixed;
+  top: $space-2;
+  left: $space-2;
+  z-index: $z-modal;
+  padding: $space-2 $space-4;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-inverse;
+  background-color: $color-accent-primary;
+  border-radius: $radius-sm;
+  opacity: 0;
+  pointer-events: none;
+  clip-path: inset(50%);
+  transform: translateY(-16px);
+  transition:
+    opacity $transition-fast,
+    transform $transition-fast;
+
+  &:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+    clip-path: none;
+    transform: translateY(0);
+  }
+}
+
+.inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  gap: $space-6;
+  height: 100%;
+
+  @include max-md {
+    gap: $space-3;
+  }
+}
+
+// --- Логотип ---
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  flex-shrink: 0;
+  border-radius: $radius-sm;
+  @include focus-ring;
+}
+
+.logoMark {
+  @include flex-center;
+  width: 34px;
+  height: 34px;
+  color: $color-text-inverse;
+  background: linear-gradient(135deg, $color-osi-l2, $color-osi-l7);
+  border-radius: $radius-md;
+  box-shadow: 0 0 18px rgba(56, 189, 248, 0.28);
+}
+
+.logoText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+
+  @include max-sm {
+    display: none;
+  }
+}
+
+.logoTitle {
+  font-size: $text-base;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $color-text-primary;
+}
+
+.logoSub {
+  @include mono-text;
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: $color-text-muted;
+}
+
+// --- Навигация (desktop) ---
+.nav {
+  display: flex;
+  align-items: center;
+  gap: $space-1;
+
+  @include max-md {
+    display: none;
+  }
+}
+
+.navLink {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  padding: $space-2 $space-3;
+  font-size: $text-sm;
+  font-weight: 500;
+  color: $color-text-secondary;
+  border-radius: $radius-md;
+  transition: color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+  }
+}
+
+.navLinkActive {
+  color: $color-text-primary;
+}
+
+.navIndicator {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: rgba(56, 189, 248, 0.1);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  border-radius: $radius-md;
+}
+
+.navContent {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+}
+
+// --- Правая часть ---
+.actions {
+  display: flex;
+  align-items: center;
+  gap: $space-2;
+  margin-left: auto;
+}
+
+.menuButton {
+  @include flex-center;
+  display: none;
+  width: 40px;
+  height: 40px;
+  color: $color-text-secondary;
+  border: 1px solid $color-border-default;
+  border-radius: $radius-md;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+
+  @include max-md {
+    display: inline-flex;
+  }
+}
+
+// --- Мобильное меню ---
+.mobilePanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  overflow: hidden;
+  background-color: $color-bg-secondary;
+  border-bottom: 1px solid $color-border-default;
+  box-shadow: $shadow-lg;
+
+  @include min-md {
+    display: none;
+  }
+}
+
+.mobileList {
+  @include container;
+  display: flex;
+  flex-direction: column;
+  gap: $space-1;
+  padding-block: $space-3;
+}
+
+.mobileLink {
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding: $space-3 $space-4;
+  font-size: $text-base;
+  font-weight: 500;
+  color: $color-text-secondary;
+  border: 1px solid transparent;
+  border-radius: $radius-md;
+  transition:
+    color $transition-fast,
+    background-color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: rgba(255, 255, 255, 0.05);
+  }
+}
+
+.mobileLinkActive {
+  color: $color-accent-primary;
+  background-color: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.24);
+}

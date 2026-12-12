@@ -1,0 +1,111 @@
+@use '../../styles' as *;
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  font-weight: 500;
+  white-space: nowrap;
+  border-radius: $radius-md;
+  border: 1px solid transparent;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast,
+    box-shadow $transition-fast,
+    transform $transition-fast;
+  @include focus-ring;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+}
+
+// --- Sizes ---
+.sm {
+  height: 32px;
+  padding-inline: $space-3;
+  font-size: $text-xs;
+  border-radius: $radius-sm;
+}
+
+.md {
+  height: 40px;
+  padding-inline: $space-4;
+  font-size: $text-sm;
+}
+
+.lg {
+  height: 46px;
+  padding-inline: $space-5;
+  font-size: $text-base;
+}
+
+// --- Variants ---
+.primary {
+  color: $color-text-inverse;
+  background-color: $color-accent-primary;
+  border-color: $color-accent-primary;
+
+  &:hover:not(:disabled) {
+    background-color: #7dd3fc;
+    border-color: #7dd3fc;
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
+  }
+}
+
+.secondary {
+  color: $color-text-primary;
+  background-color: $color-bg-card;
+  border-color: $color-border-default;
+
+  &:hover:not(:disabled) {
+    background-color: $color-bg-card-hover;
+    border-color: $color-border-strong;
+  }
+}
+
+.subtle {
+  color: $color-accent-primary;
+  background-color: $color-accent-primary-soft;
+  border-color: rgba(56, 189, 248, 0.25);
+
+  &:hover:not(:disabled) {
+    background-color: rgba(56, 189, 248, 0.22);
+    border-color: rgba(56, 189, 248, 0.45);
+  }
+}
+
+.ghost {
+  color: $color-text-secondary;
+  background-color: transparent;
+  border-color: transparent;
+
+  &:hover:not(:disabled) {
+    color: $color-text-primary;
+    background-color: rgba(255, 255, 255, 0.06);
+  }
+}
+
+.active {
+  color: $color-accent-primary;
+  background-color: $color-accent-primary-soft;
+  border-color: rgba(56, 189, 248, 0.38);
+}
+
+.fullWidth {
+  width: 100%;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}

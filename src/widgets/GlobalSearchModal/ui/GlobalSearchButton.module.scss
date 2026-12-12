@@ -1,0 +1,56 @@
+@use '../../../shared/styles' as *;
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-3;
+  height: 40px;
+  min-width: 0;
+  padding-inline: $space-3 $space-2;
+  font-size: $text-sm;
+  color: $color-text-secondary;
+  background-color: rgba(255, 255, 255, 0.04);
+  border: 1px solid $color-border-default;
+  border-radius: $radius-md;
+  transition:
+    background-color $transition-fast,
+    border-color $transition-fast,
+    color $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: $color-text-primary;
+    background-color: rgba(255, 255, 255, 0.07);
+    border-color: $color-border-strong;
+  }
+
+  @include max-md {
+    width: 40px;
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+.label {
+  min-width: 150px;
+  text-align: left;
+  white-space: nowrap;
+
+  @include max-lg {
+    min-width: 0;
+  }
+
+  @include max-md {
+    display: none;
+  }
+}
+
+.shortcut {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+
+  @include max-md {
+    display: none;
+  }
+}
